@@ -12,6 +12,26 @@ Programs like browser hijackers and bundled "PUPs" survive a normal uninstall. T
 
 I wrote the first version with a teammate at my job, where it was deployed through an RMM tool to endpoints flagged by our EDR. That version was hardcoded to one program and hid errors. This public rebuild is written from scratch to fix that: it is data-driven, supports `-WhatIf`, logs everything, reports real errors, and is covered by tests.
 
+## How it works
+
+```mermaid
+flowchart TD
+    A[RMM runs script as SYSTEM<br/>with a target JSON file] --> B{Target valid?<br/>no match-everything patterns}
+    B -- no --> X2[Exit 2]
+    B -- yes --> C[1. Stop matching processes]
+    C --> D[2. Remove scheduled tasks<br/>and Task Scheduler folders]
+    D --> E[3. Remove Run / RunOnce entries<br/>HKLM + every user hive]
+    E --> F[4. Remove files in every profile<br/>AppData, Downloads, Desktop, Start Menu]
+    F --> G[5. Remove prefetch files]
+    G --> H[6. Stop anything that respawned]
+    H --> I[7. Remove per-user uninstall entries]
+    I --> J{8. Re-scan:<br/>anything left?}
+    J -- no --> X0[Exit 0: clean]
+    J -- yes --> X1[Exit 1: list what remains]
+```
+
+Every removal is logged as Removed, WouldRemove (dry run) or Failed with the real error. With `-WhatIf`, steps 1 to 7 only report and step 8 is skipped.
+
 ## What it removes
 
 | Step | What it checks | Where |
