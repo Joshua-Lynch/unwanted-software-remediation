@@ -1,0 +1,11 @@
+{
+  "name": "Example Toolbar (template)",
+  "processNames": [
+    "extoolbar",
+    "extoolbar_updater"
+  ],
+  "namePatterns": [
+    "Example ?Toolbar",
+    "ExampleSoft Updater"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Wave Browser (Wavesor Software)",
+  "processNames": [
+    "wavebrowser",
+    "wavebrowser_proxy",
+    "wavebrowser_pwa_launcher",
+    "old_wavebrowser"
+  ],
+  "namePatterns": [
+    "Wave ?Browser",
+    "Wavesor",
+    "WaveInstaller"
+  ]
+}
